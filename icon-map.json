@@ -1,0 +1,14 @@
+{
+  "Apps": "square.grid.2x2",
+  "Inbox": "tray",
+  "DocPlus": "doc.badge.plus",
+  "Doc": "doc.text",
+  "Tracker": "list.bullet.rectangle",
+  "Scan": "qrcode.viewfinder",
+  "Archive": "archivebox",
+  "Settings": "gearshape",
+  "Check": "checkmark",
+  "Back": "chevron.left",
+  "Print": "printer",
+  "ChevronDown": "chevron.down"
+}

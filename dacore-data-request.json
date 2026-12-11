@@ -1,0 +1,26 @@
+{
+  "requestVersion": 1,
+  "app": "murasalaat",
+  "environment": "staging",
+  "purpose": "Show the names and posts of the people who drafted, reviewed and signed a document, instead of only their ITS IDs",
+  "personCalls": true,
+  "reads": [
+    {
+      "source": "dacore",
+      "table": "people",
+      "columns": ["its_id", "display_name"],
+      "rows": { "rule": "all" },
+      "maxRows": 200,
+      "why": "Names for the drafter, HOD and signatories shown on a document and in its log"
+    },
+    {
+      "source": "dacore",
+      "table": "assignments",
+      "columns": ["its_id", "post", "scope_type", "scope_id", "term"],
+      "rows": { "rule": "all" },
+      "maxRows": 200,
+      "why": "The post printed under each signature (for example Director, Executive Head)"
+    }
+  ],
+  "expires": "2027-12-31"
+}

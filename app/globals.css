@@ -1,0 +1,67 @@
+/* al-Rayhaanat v2 shared tokens (page tone, neutrals, status, type, radius) with this app's
+   one primary colour. PRIMARY IS PROVISIONAL: replace --primary, --primary-foreground,
+   --ring and the tint steps with the colour the office assigns from the DA palette
+   (FLEET-APP Part C, "Colour: one primary per app"). Never crimson (#7c0b29, DA Core's). */
+:root {
+  --page: #faf6ef;
+  --card: #ffffff;
+  --ink: #1d1a17;
+  --muted: #6b635a;
+  --line: #e7dfd3;
+  --soft: #f3ede3;
+  --primary: #1e5f74;            /* PROVISIONAL */
+  --primary-foreground: #ffffff; /* PROVISIONAL */
+  --ring: #1e5f74;               /* PROVISIONAL */
+  --tint-1: #e3eef2;             /* PROVISIONAL */
+  --tint-2: #c8dde5;             /* PROVISIONAL */
+  --success: #2f7a4b;
+  --warning: #9a6a12;
+  --error: #b3261e;
+  --warn-bg: #fbe9d5;
+  --err-bg: #fbe4e2;
+  --radius: 14px;
+  --font-title: 'Cormorant Garamond', Georgia, serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'Kanz al-Lulu', 'Kanz-al-Marjaan', 'Noto Naskh Arabic', serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--ink); font: 16px/1.55 var(--font-body); overflow-x: clip; }
+a { color: var(--primary); }
+h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font: 600 34px/1.1 var(--font-title); }
+h2 { font: 600 24px/1.2 var(--font-title); }
+h3 { font-size: 16px; }
+.icon { width: 1.15em; height: 1.15em; flex: none; }
+.size-4 { width: 16px; height: 16px; } .size-5 { width: 20px; height: 20px; }
+[dir='rtl'], .ar { font-family: var(--font-arabic); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-weight: 500; text-decoration: none; color: var(--ink); }
+button:disabled { opacity: .55; cursor: default; }
+.btn.pri, button.pri { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); font-weight: 600; }
+.btn.warn, button.warn { background: var(--warn-bg); border-color: var(--warn-bg); color: #6b3f05; }
+button.bad { color: var(--error); border-color: currentColor; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+input, select, textarea { width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-size: 16px; }
+label.f { display: grid; gap: 4px; font-size: 14px; font-weight: 500; }
+.note { color: var(--muted); font-size: 13px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.stack { display: grid; gap: 12px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.mono { font-family: ui-monospace, monospace; font-size: 13px; white-space: nowrap; }
+.chip { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: var(--tint-1); color: var(--primary); white-space: nowrap; }
+.chip.MNZ { background: var(--primary); color: var(--primary-foreground); }
+.chip.IST { background: var(--ink); color: #fff; }
+.chip.RPT { background: var(--warn-bg); color: #6b3f05; }
+.st { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--line); white-space: nowrap; background: var(--card); }
+.st.returned { background: var(--err-bg); color: var(--error); border-color: transparent; }
+.st.filed { background: #e3f1e8; color: var(--success); border-color: transparent; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: start; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 500; }
+.scroll { overflow-x: auto; }
+.empty { padding: 40px 16px; text-align: center; color: var(--muted); }
+.banner { padding: 12px 16px; border-radius: 12px; background: var(--err-bg); color: var(--error); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print { .no-print { display: none !important; } body { background: #fff; } }

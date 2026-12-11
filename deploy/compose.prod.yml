@@ -1,0 +1,20 @@
+services:
+  app:
+    image: ghcr.io/daeratul-aqeeq/murasalaat:${MURASALAAT_TAG:-main}
+    container_name: murasalaat
+    restart: unless-stopped
+    init: true
+    env_file: /opt/secrets/murasalaat.env
+    environment:
+      WEB_CONCURRENCY: "1"          # "2" for busy apps (then mem_limit 640m, DB_POOL_MAX 8)
+      DB_POOL_MAX: "5"
+      NODE_OPTIONS: "--dns-result-order=ipv4first --max-old-space-size=256"
+    ports: ["127.0.0.1:3102:3000"]  # registry slot 02: confirm it is still free before deploying
+    mem_limit: 320m
+    networks: [1panel-network]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+networks:
+  1panel-network:
+    external: true
